@@ -9,7 +9,7 @@ Công cụ kê toa ngoại trú theo mã ICD và luyện kê toa có chấm đi�
 - Kê toa: gõ mã ICD (danh mục TT 06/2026/TT-BYT), thêm thuốc theo hoạt chất hoặc biệt dược, mỗi thuốc một hàng (hàm lượng, liều, số lần, buổi, thời điểm, số ngày, số lượng tự tính). Gõ tắt cả dòng: `metformin 850 1x2 sc sau 28`.
 - Kiểm thuốc: tương tác, chống chỉ định phối hợp (QĐ 5948/QĐ-BYT), liều tối đa, liều theo tuổi và eGFR, thai, trùng nhóm, số lần dùng trong ngày, số ngày theo BHYT (Phụ lục VII TT 26/2025). Nhiều cảnh báo có nút sửa nhanh.
 - Tờ toa A5 kèm lịch uống theo buổi, sao chép hoặc in.
-- 1.388 tình huống luyện tập (toa thật đa bệnh, sổ toa, sổ tái khám, sách Y học gia đình thực hành, sổ cấp cứu), chấm điểm theo khung MAI và chỉ rõ trừ điểm ở đâu.
+- 1.380 tình huống luyện tập (toa thật đa bệnh, sổ toa, sổ tái khám, sách Y học gia đình thực hành, sổ cấp cứu), chấm điểm theo khung MAI và chỉ rõ trừ điểm ở đâu.
 
 ## Dùng chung một máy
 
