@@ -384,6 +384,50 @@ table.cmp{width:100%;border-collapse:collapse;min-width:680px}
   .rx tr.row .drug .nl{flex-wrap:wrap}.rx tr.row .drug .c-in.bd{max-width:none;flex:1 1 auto}
   .acts .bbtn:not(.pri){font-size:0;gap:0;padding:7px 9px}.acts{gap:4px}
 }
+/* trắc nghiệm: thuốc gì, liều sao */
+#viewTn{max-width:900px;margin-inline:auto}
+.tn-top{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line-2)}
+.tn-top h2{margin:0;font-size:15px;font-weight:650}
+.tn-prog{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tn-f{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line-2);font-size:13px}
+.tseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;overflow-x:auto;max-width:100%;flex:none}
+.tseg button{border:0;background:var(--cell);padding:5px 11px;font-size:13px;color:var(--fg-2);cursor:pointer;white-space:nowrap}
+.tseg button+button{border-left:1px solid var(--line)}
+.tseg button[aria-pressed="true"]{background:var(--acc-soft);color:var(--acc-ink);font-weight:600}
+.tn-f select{height:32px;border:1px solid var(--line);border-radius:7px;background:var(--cell);padding:0 8px;max-width:100%;min-width:0;flex:1 1 220px}
+.tn-f .ck{display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--fg-2);white-space:nowrap}
+.tn-q,.tn-item{padding:18px 20px 20px}
+.tn-item+.tn-item{border-top:1px solid var(--line-2)}
+.tn-meta{display:flex;gap:6px 10px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-bottom:8px}
+.tn-meta b{color:var(--fg-2);font-weight:650}
+.tn-ca{font-size:15.5px;line-height:1.6;margin:0 0 4px;max-width:72ch}
+.tn-hoi{font-weight:650;margin:0 0 12px;font-size:15px}
+.tn-o{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--cell);border-radius:9px;padding:10px 12px;font-size:14.5px;line-height:1.45;color:var(--fg)}
+button.opt{cursor:pointer}
+button.opt:hover:not([disabled]){border-color:var(--acc);background:var(--hover)}
+button.opt[disabled]{cursor:default}
+.opt .lt{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:12.5px;background:var(--panel-2);color:var(--fg-2);border:1px solid var(--line)}
+.opt.ok{border-color:var(--ok-bd);background:var(--ok-bg)}.opt.ok .lt{background:var(--ok);border-color:var(--ok);color:var(--panel)}
+.opt.no{border-color:var(--cc-bd);background:var(--cc-bg)}.opt.no .lt{background:var(--cc);border-color:var(--cc);color:var(--panel)}
+.opt.dim{color:var(--mut)}
+.tn-da{margin-top:14px;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.tn-da .h{padding:10px 12px;background:var(--acc-soft);font-size:15px;line-height:1.5}
+.tn-da .vd{font-weight:700;margin-right:6px}.tn-da .vd.ok{color:var(--ok)}.tn-da .vd.no{color:var(--cc)}
+.tn-da dl{margin:0;padding:10px 12px 4px;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:13.5px;line-height:1.5}
+.tn-da dt{color:var(--mut);font-weight:600}.tn-da dd{margin:0}
+.tn-src{font-size:12px;color:var(--mut);padding:4px 12px 10px}
+.tn-nav{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--cell);border-radius:8px;padding:7px 13px;font-size:13.5px;font-weight:550;cursor:pointer;color:var(--fg)}
+.tbtn:hover{border-color:var(--acc);color:var(--acc-ink)}
+.tbtn.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.tbtn[disabled]{opacity:.45;cursor:default}
+.kbh{margin-top:10px;font-size:12px;color:var(--mut)}
+.tn-item{padding:14px 20px 16px}.tn-item .tn-o{gap:4px}.tn-item .opt{padding:6px 10px;font-size:14px;border-color:var(--line-2)}.tn-item .opt .lt{width:22px;height:22px}.tn-item .tn-da{margin-top:10px}.tn-item .tn-da .h{font-size:14.5px}
+.tn-empty{padding:28px 20px;color:var(--mut)}
+@media (hover:none){.kbh{display:none}}
+@media (max-width:560px){.tn-q,.tn-item{padding:14px}.tn-ca{font-size:15px}.tn-da dl{grid-template-columns:1fr;gap:2px}.tn-da dd{margin-bottom:6px}}
+@media print{#viewTn .tn-top,#viewTn .tn-f,#viewTn .tn-nav,#viewTn .kbh,#viewTn [data-rv]{display:none!important}#viewTn .tn-item{break-inside:avoid}}
 @media print{body{background:#fff}.bar,.pt,.main,.rtabs,.pacts,.noprint{display:none!important}.wrap{padding:0;max-width:none}.grid{display:block}.side{position:static}.sec{border:0}.pbody{padding:0;background:#fff}.paper{border:0;box-shadow:none;padding:0}@page{size:A5;margin:12mm}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -413,6 +457,7 @@ table.cmp{width:100%;border-collapse:collapse;min-width:680px}
   <div class="tabs" role="tablist" aria-label="Chế độ">
     <button role="tab" id="tabKe" aria-selected="true" type="button">Kê toa</button>
     <button role="tab" id="tabSheet" aria-selected="false" type="button">Tình huống<span class="n" id="nCase"></span></button>
+    <button role="tab" id="tabTn" aria-selected="false" type="button">Trắc nghiệm<span class="n" id="nTn"></span></button>
   </div>
   <div class="spacer"></div>
   <div class="acts">
@@ -488,6 +533,8 @@ table.cmp{width:100%;border-collapse:collapse;min-width:680px}
     <div id="csWrap"></div>
   </section>
 
+  <section id="viewTn" class="sec" hidden><div id="tnBar"></div><div id="tnBody"></div></section>
+
   <section id="viewRes" class="sec" hidden></section>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -501,7 +548,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const fold=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 const ic=(id,cls="")=>`<svg class="i ${cls}"><use href="#i-${id}"/></svg>`;
-let SHARED=false;try{SHARED=sessionStorage.getItem("toa_chung")==="1"||location.hash==="#chung"}catch(e){}const MEM={};
+let SHARED=false;try{SHARED=sessionStorage.getItem("toa_chung")==="1"||/(^|[#-])chung\b/.test(location.hash)}catch(e){}const MEM={};
 const store={get(k,d){if(SHARED&&k!=="toa_clinic")return k in MEM?MEM[k]:d;try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){if(SHARED&&k!=="toa_clinic"){MEM[k]=v;return true}try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 async function load(n){const el=document.getElementById("data-"+n);if(el)return JSON.parse(el.textContent);const r=await fetch(n+".json");if(!r.ok)throw new Error(n);return r.json()}
@@ -919,9 +966,9 @@ function renderResult(R){const c=R.case,v=$("#viewRes");const tot=R.total;
     const nx=after.find(x=>D[x.id]==null)||after[0]||TH[(TH.findIndex(x=>x.id===c.id)+1)%TH.length];loadCase(nx.id)}}}
 
 // ---------- điều phối
-function setView(v){view=v;$("#viewKe").hidden=v!=="ke";$("#viewSheet").hidden=v!=="sheet";$("#viewRes").hidden=v!=="res";$("#ptBar").hidden=v!=="ke";$("#btnNew").hidden=$("#btnTpl").hidden=$("#btnCopy2").hidden=v!=="ke";$("#toast").hidden=true;
+function setView(v){view=v;$("#viewKe").hidden=v!=="ke";$("#viewSheet").hidden=v!=="sheet";$("#viewTn").hidden=v!=="tn";$("#viewRes").hidden=v!=="res";$("#ptBar").hidden=v!=="ke";$("#btnNew").hidden=$("#btnTpl").hidden=$("#btnCopy2").hidden=v!=="ke";$("#toast").hidden=true;
   $("#btnDone").hidden=v!=="ke";$("#kStrip").classList.toggle("on",false);document.querySelectorAll("#ptBar input,#ptBar select").forEach(el=>el.disabled=v==="res");
-  $("#tabKe").setAttribute("aria-selected",v!=="sheet");$("#tabSheet").setAttribute("aria-selected",v==="sheet");
+  $("#tabKe").setAttribute("aria-selected",v!=="sheet"&&v!=="tn");$("#tabSheet").setAttribute("aria-selected",v==="sheet");$("#tabTn").setAttribute("aria-selected",v==="tn");if(v==="tn")openTn();
   if(v==="sheet")renderSheet();if(v==="ke")renderAll();window.scrollTo({top:0})}
 function setRtab(t){rtab=t;$("#paneK").hidden=t!=="k";$("#paneP").hidden=t!=="p";$("#rtK").setAttribute("aria-selected",t==="k");$("#rtP").setAttribute("aria-selected",t==="p")}
 // ---------- PHIẾU KHÁM tự điền (kê tự do)
@@ -1090,9 +1137,76 @@ renderShared();
 $("#btnPrint").onclick=()=>{setRtab("p");window.print()};
 let tt;function toast(m){const el=$("#toast");el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2200)}
 
+// ---------- TRẮC NGHIỆM: thuốc gì, liều sao (tracnghiem.json · nguồn: sách YHGĐ thực hành + sổ cấp cứu; dựng bởi s16–s19)
+let TN=null,TNI=null,tnP="",tnCh="",tnMode="lam",tnSai=false,tnTron=0,tnList=[],tnI=0,tnShow=false,tnAll=true,tnRetry={};
+const TNP={P1:"Triệu chứng",P2:"Bệnh mạn",CC:"Cấp cứu"},LT="ABCD";
+if(META&&META.n_tn)$("#nTn").textContent=META.n_tn.toLocaleString("vi-VN");
+function tnRng(seed){let s=(seed>>>0)||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+async function openTn(){
+  if(!TN){$("#tnBody").innerHTML='<div class="tn-empty">Đang nạp bộ câu…</div>';
+    try{TN=await load("tracnghiem")}catch(e){$("#tnBody").innerHTML='<div class="tn-empty">Không nạp được bộ câu trắc nghiệm. Tải lại trang.</div>';return}
+    TNI=new Map(TN.map(q=>[q.id,q]));$("#nTn").textContent=TN.length.toLocaleString("vi-VN");tnBuild(store.get("tn_cuoi",null))}
+  renderTnBar();renderTnBody()}
+function tnBuild(keepId){const A=store.get("tn_lam",{});tnRetry={};
+  let L=TN.filter(q=>(!tnP||q.p===tnP)&&(!tnCh||q.p+"|"+q.ch===tnCh)&&(!tnSai||(A[q.id]!=null&&A[q.id]!==q.d)));
+  if(tnTron){const r=tnRng(tnTron);L=L.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]]}}
+  tnList=L.map(q=>q.id);let i=keepId?tnList.indexOf(keepId):-1;if(i<0)i=tnList.findIndex(id=>A[id]==null);tnI=Math.max(0,i);tnShow=false}
+function tnAns(q){return tnSai?tnRetry[q.id]:store.get("tn_lam",{})[q.id]}
+function tnCount(ids){const A=store.get("tn_lam",{});let lam=0,dung=0;for(const id of ids){const a=A[id];if(a!=null){lam++;if(a===TNI.get(id).d)dung++}}return[lam,dung]}
+function renderTnBar(){const[tl,td]=tnCount(TN.map(q=>q.id)),[fl,fd]=tnCount(tnList),chs=new Map();
+  for(const q of TN)if(!tnP||q.p===tnP){const k=q.p+"|"+q.ch;chs.set(k,(chs.get(k)||0)+1)}
+  $("#tnBar").innerHTML=`<div class="tn-top"><h2>Trắc nghiệm: thuốc gì, liều sao</h2><span class="tn-prog">${tl}/${TN.length} câu đã làm${tl?` · đúng ${td} (${Math.round(td*100/tl)}%)`:""}</span><div class="spacer"></div>
+    <div class="tseg" role="group" aria-label="Cách làm"><button type="button" data-tm="lam" aria-pressed="${tnMode==="lam"}">Làm từng câu</button><button type="button" data-tm="xem" aria-pressed="${tnMode==="xem"}">Xem cả bộ, đáp án dưới mỗi ca</button></div></div>
+  <div class="tn-f"><div class="tseg" role="group" aria-label="Phần"><button type="button" data-tp="" aria-pressed="${!tnP}">Tất cả</button>${Object.entries(TNP).map(([k,v])=>`<button type="button" data-tp="${k}" aria-pressed="${tnP===k}">${v}</button>`).join("")}</div>
+    <select id="tnCh" aria-label="Chương"><option value="">Mọi chương</option>${[...chs].map(([c,n])=>`<option value="${esc(c)}"${c===tnCh?" selected":""}>${c.startsWith("CC|")?"Cấp cứu · ":""}${esc(c.split("|")[1])} · ${n} câu</option>`).join("")}</select>
+    <label class="ck"><input type="checkbox" id="tnSai"${tnSai?" checked":""}>Chỉ câu đã sai</label>
+    <label class="ck"><input type="checkbox" id="tnTron"${tnTron?" checked":""}>Trộn thứ tự</label>
+    ${tnMode==="xem"?`<label class="ck"><input type="checkbox" id="tnAll"${tnAll?" checked":""}>Hiện đáp án</label>`:""}
+    <span class="tn-prog">${tnList.length} câu${fl?` · đã làm ${fl} · đúng ${fd}`:""}</span><div class="spacer"></div>
+    <button type="button" class="tbtn" id="tnReset">Làm lại từ đầu</button></div>`}
+function tnDa(q,a){return `<div class="tn-da" role="status"><div class="h">${a==null?"":a===q.d?'<span class="vd ok">Đúng.</span>':'<span class="vd no">Sai.</span>'}<b>Đáp án ${LT[q.d]}:</b> ${esc(q.da)}</div>
+  <dl><dt>Vì sao</dt><dd>${esc(q.vs)}</dd><dt>Bẫy</dt><dd>${esc(q.bay)}</dd><dt>Lưu ý thuốc</dt><dd>${esc(q.ll)}</dd></dl><div class="tn-src">Nguồn: ${esc(q.ng)}</div></div>`}
+function renderTnBody(){const b=$("#tnBody");
+  if(!tnList.length){b.innerHTML=`<div class="tn-empty">${tnSai?"Chưa có câu sai nào trong bộ lọc này.":"Không có câu nào khớp bộ lọc."}</div>`;return}
+  if(tnMode==="xem"){b.innerHTML=tnList.map((id,k)=>{const q=TNI.get(id);return `<article class="tn-item"><div class="tn-meta"><b>Câu ${k+1}</b><span>${esc(q.ch)}</span><span>· ${TNP[q.p]}</span></div><p class="tn-ca">${esc(q.ca)}</p><p class="tn-hoi">${esc(q.hoi)}</p>
+    <ol class="tn-o">${q.o.map((o,i)=>`<li class="opt${tnAll&&i===q.d?" ok":""}" data-i="${i}"><span class="lt">${LT[i]}</span><span>${esc(o)}</span></li>`).join("")}</ol>
+    ${tnAll?tnDa(q,null):`<div class="tn-nav"><button type="button" class="tbtn" data-rv="${id}">Xem đáp án</button></div>`}</article>`}).join("");return}
+  const q=TNI.get(tnList[tnI]),a=tnAns(q),sh=a!=null||tnShow,last=tnI===tnList.length-1;store.set("tn_cuoi",q.id);
+  let end="";if(last&&sh){const[l,d]=tnCount(tnList);end=`<span class="tn-prog">Hết ${tnList.length} câu · đúng ${d}/${l}</span>`}
+  b.innerHTML=`<div class="tn-q"><div class="tn-meta"><b>Câu ${tnI+1}/${tnList.length}</b><span>${esc(q.ch)}</span><span>· ${TNP[q.p]}</span></div>
+  <p class="tn-ca">${esc(q.ca)}</p><p class="tn-hoi">${esc(q.hoi)}</p>
+  <div class="tn-o" role="group" aria-label="Chọn phương án">${q.o.map((o,i)=>`<button type="button" class="opt${sh?(i===q.d?" ok":i===a?" no":" dim"):""}" data-o="${i}"${sh?" disabled":""}><span class="lt">${LT[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+  ${sh?tnDa(q,a):""}
+  <div class="tn-nav"><button type="button" class="tbtn" id="tnPrev"${tnI?"":" disabled"}>${ic("back")}Câu trước</button>${sh?"":'<button type="button" class="tbtn" id="tnShow">Xem đáp án</button>'}<span class="spacer"></span>${end}<button type="button" class="tbtn pri" id="tnNext"${last?" disabled":""}>Câu tiếp${ic("chev")}</button></div>
+  <div class="kbh">Phím: 1–4 hoặc A–D chọn · Space xem đáp án · Enter hoặc → câu tiếp · ← câu trước</div></div>`;
+  if(sh&&!last)$("#tnNext").focus({preventScroll:true})}
+function tnPick(i){const q=TNI.get(tnList[tnI]);if(tnAns(q)!=null||tnShow)return;const A=store.get("tn_lam",{});A[q.id]=i;store.set("tn_lam",A);if(tnSai)tnRetry[q.id]=i;renderTnBar();renderTnBody()}
+function tnGo(d){const n=tnI+d;if(n<0||n>=tnList.length)return;tnI=n;tnShow=false;renderTnBody();window.scrollTo({top:0})}
+$("#tabTn").onclick=()=>setView("tn");
+$("#tnBar").addEventListener("click",e=>{let b;
+  if(b=e.target.closest("[data-tm]")){tnMode=b.dataset.tm;renderTnBar();renderTnBody();return}
+  if(b=e.target.closest("[data-tp]")){tnP=b.dataset.tp;tnCh="";tnBuild();renderTnBar();renderTnBody();return}
+  if(b=e.target.closest("#tnReset")){if(!b.dataset.arm){b.dataset.arm=1;b.textContent="Bấm lần nữa để xoá kết quả";setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent="Làm lại từ đầu"}},3000);return}
+    store.set("tn_lam",{});store.set("tn_cuoi",null);tnBuild();renderTnBar();renderTnBody();toast("Đã xoá kết quả trắc nghiệm")}});
+$("#tnBar").addEventListener("change",e=>{const t=e.target;
+  if(t.id==="tnCh")tnCh=t.value;else if(t.id==="tnSai")tnSai=t.checked;else if(t.id==="tnTron")tnTron=t.checked?(Date.now()%2147483647)||7:0;
+  else if(t.id==="tnAll"){tnAll=t.checked;renderTnBody();return}else return;tnBuild();renderTnBar();renderTnBody()});
+$("#tnBody").addEventListener("click",e=>{let b;
+  if(b=e.target.closest("button[data-o]")){tnPick(+b.dataset.o);return}
+  if(e.target.closest("#tnShow")){tnShow=true;renderTnBody();return}
+  if(e.target.closest("#tnNext")){tnGo(1);return}
+  if(e.target.closest("#tnPrev")){tnGo(-1);return}
+  if(b=e.target.closest("[data-rv]")){const q=TNI.get(b.dataset.rv),art=b.closest(".tn-item");art.querySelector(`[data-i="${q.d}"]`).classList.add("ok");b.parentElement.outerHTML=tnDa(q,null)}});
+document.addEventListener("keydown",e=>{if(view!=="tn"||tnMode!=="lam"||!TN||!tnList.length||e.metaKey||e.ctrlKey||e.altKey)return;
+  const t=e.target;if(/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;const onBtn=t.tagName==="BUTTON",k=e.key.toLowerCase(),m={"1":0,"2":1,"3":2,"4":3,a:0,b:1,c:2,d:3}[k];
+  if(m!=null){e.preventDefault();tnPick(m);return}
+  if(k===" "&&!onBtn){e.preventDefault();if(!tnShow){tnShow=true;renderTnBody()}return}
+  if((k==="enter"&&!onBtn)||k==="arrowright"){e.preventDefault();tnGo(1);return}
+  if(k==="arrowleft"){e.preventDefault();tnGo(-1)}});
+
 if(S.ex&&!S.lines.length){for(const k of["bisoprolol","losartan","metformin","atorvastatin","clopidogrel","esomeprazol"])if(K[k])S.lines.push(newLine(k));
   const m=S.lines.find(l=>l.k==="metformin");if(m){m.hl="850 mg";m.moi="1";m.nlan=2;m.slots=["sang","chieu"]}}
-setView("ke");
+setView(/tracnghiem/.test(location.hash)?"tn":"ke");
 document.fonts?.ready?.then(()=>{if(view==="ke")renderRx(checks())});
 })();
 </script>
