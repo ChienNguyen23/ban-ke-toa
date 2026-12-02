@@ -1138,7 +1138,7 @@ $("#btnPrint").onclick=()=>{setRtab("p");window.print()};
 let tt;function toast(m){const el=$("#toast");el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2200)}
 
 // ---------- TRẮC NGHIỆM: thuốc gì, liều sao (tracnghiem.json · nguồn: sách YHGĐ thực hành + sổ cấp cứu; dựng bởi s16–s19)
-let TN=null,TNI=null,tnP="",tnCh="",tnMode="lam",tnSai=false,tnTron=0,tnList=[],tnI=0,tnShow=false,tnAll=true,tnRetry={};
+let TN=null,TNI=null,tnB=0,tnP="",tnCh="",tnMode="lam",tnSai=false,tnTron=0,tnList=[],tnI=0,tnShow=false,tnAll=true,tnRetry={};
 const TNP={P1:"Triệu chứng",P2:"Bệnh mạn",CC:"Cấp cứu"},LT="ABCD";
 if(META&&META.n_tn)$("#nTn").textContent=META.n_tn.toLocaleString("vi-VN");
 function tnRng(seed){let s=(seed>>>0)||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
@@ -1148,16 +1148,17 @@ async function openTn(){
     TNI=new Map(TN.map(q=>[q.id,q]));$("#nTn").textContent=TN.length.toLocaleString("vi-VN");tnBuild(store.get("tn_cuoi",null))}
   renderTnBar();renderTnBody()}
 function tnBuild(keepId){const A=store.get("tn_lam",{});tnRetry={};
-  let L=TN.filter(q=>(!tnP||q.p===tnP)&&(!tnCh||q.p+"|"+q.ch===tnCh)&&(!tnSai||(A[q.id]!=null&&A[q.id]!==q.d)));
+  let L=TN.filter(q=>(!tnB||(q.b||1)===tnB)&&(!tnP||q.p===tnP)&&(!tnCh||q.p+"|"+q.ch===tnCh)&&(!tnSai||(A[q.id]!=null&&A[q.id]!==q.d)));
   if(tnTron){const r=tnRng(tnTron);L=L.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]]}}
   tnList=L.map(q=>q.id);let i=keepId?tnList.indexOf(keepId):-1;if(i<0)i=tnList.findIndex(id=>A[id]==null);tnI=Math.max(0,i);tnShow=false}
 function tnAns(q){return tnSai?tnRetry[q.id]:store.get("tn_lam",{})[q.id]}
 function tnCount(ids){const A=store.get("tn_lam",{});let lam=0,dung=0;for(const id of ids){const a=A[id];if(a!=null){lam++;if(a===TNI.get(id).d)dung++}}return[lam,dung]}
 function renderTnBar(){const[tl,td]=tnCount(TN.map(q=>q.id)),[fl,fd]=tnCount(tnList),chs=new Map();
-  for(const q of TN)if(!tnP||q.p===tnP){const k=q.p+"|"+q.ch;chs.set(k,(chs.get(k)||0)+1)}
+  const nB=TN.filter(q=>q.b===2).length;
+  for(const q of TN)if((!tnB||(q.b||1)===tnB)&&(!tnP||q.p===tnP)){const k=q.p+"|"+q.ch;chs.set(k,(chs.get(k)||0)+1)}
   $("#tnBar").innerHTML=`<div class="tn-top"><h2>Trắc nghiệm: thuốc gì, liều sao</h2><span class="tn-prog">${tl}/${TN.length} câu đã làm${tl?` · đúng ${td} (${Math.round(td*100/tl)}%)`:""}</span><div class="spacer"></div>
     <div class="tseg" role="group" aria-label="Cách làm"><button type="button" data-tm="lam" aria-pressed="${tnMode==="lam"}">Làm từng câu</button><button type="button" data-tm="xem" aria-pressed="${tnMode==="xem"}">Xem cả bộ, đáp án dưới mỗi ca</button></div></div>
-  <div class="tn-f"><div class="tseg" role="group" aria-label="Phần"><button type="button" data-tp="" aria-pressed="${!tnP}">Tất cả</button>${Object.entries(TNP).map(([k,v])=>`<button type="button" data-tp="${k}" aria-pressed="${tnP===k}">${v}</button>`).join("")}</div>
+  <div class="tn-f">${nB?`<div class="tseg" role="group" aria-label="Bộ câu"><button type="button" data-tb="0" aria-pressed="${!tnB}">Cả hai bộ</button><button type="button" data-tb="1" aria-pressed="${tnB===1}">Bộ 1</button><button type="button" data-tb="2" aria-pressed="${tnB===2}">Bộ 2 (mới)</button></div>`:""}<div class="tseg" role="group" aria-label="Phần"><button type="button" data-tp="" aria-pressed="${!tnP}">Tất cả</button>${Object.entries(TNP).map(([k,v])=>`<button type="button" data-tp="${k}" aria-pressed="${tnP===k}">${v}</button>`).join("")}</div>
     <select id="tnCh" aria-label="Chương"><option value="">Mọi chương</option>${[...chs].map(([c,n])=>`<option value="${esc(c)}"${c===tnCh?" selected":""}>${c.startsWith("CC|")?"Cấp cứu · ":""}${esc(c.split("|")[1])} · ${n} câu</option>`).join("")}</select>
     <label class="ck"><input type="checkbox" id="tnSai"${tnSai?" checked":""}>Chỉ câu đã sai</label>
     <label class="ck"><input type="checkbox" id="tnTron"${tnTron?" checked":""}>Trộn thứ tự</label>
@@ -1168,7 +1169,7 @@ function tnDa(q,a){return `<div class="tn-da" role="status"><div class="h">${a==
   <dl><dt>Vì sao</dt><dd>${esc(q.vs)}</dd><dt>Bẫy</dt><dd>${esc(q.bay)}</dd><dt>Lưu ý thuốc</dt><dd>${esc(q.ll)}</dd></dl><div class="tn-src">Nguồn: ${esc(q.ng)}</div></div>`}
 function renderTnBody(){const b=$("#tnBody");
   if(!tnList.length){b.innerHTML=`<div class="tn-empty">${tnSai?"Chưa có câu sai nào trong bộ lọc này.":"Không có câu nào khớp bộ lọc."}</div>`;return}
-  if(tnMode==="xem"){b.innerHTML=tnList.map((id,k)=>{const q=TNI.get(id);return `<article class="tn-item"><div class="tn-meta"><b>Câu ${k+1}</b><span>${esc(q.ch)}</span><span>· ${TNP[q.p]}</span></div><p class="tn-ca">${esc(q.ca)}</p><p class="tn-hoi">${esc(q.hoi)}</p>
+  if(tnMode==="xem"){b.innerHTML=tnList.map((id,k)=>{const q=TNI.get(id);return `<article class="tn-item"><div class="tn-meta"><b>Câu ${k+1}</b><span>${esc(q.ch)}</span><span>· ${TNP[q.p]}</span>${q.b===2?'<span>· Bộ 2</span>':""}</div><p class="tn-ca">${esc(q.ca)}</p><p class="tn-hoi">${esc(q.hoi)}</p>
     <ol class="tn-o">${q.o.map((o,i)=>`<li class="opt${tnAll&&i===q.d?" ok":""}" data-i="${i}"><span class="lt">${LT[i]}</span><span>${esc(o)}</span></li>`).join("")}</ol>
     ${tnAll?tnDa(q,null):`<div class="tn-nav"><button type="button" class="tbtn" data-rv="${id}">Xem đáp án</button></div>`}</article>`}).join("");return}
   const q=TNI.get(tnList[tnI]),a=tnAns(q),sh=a!=null||tnShow,last=tnI===tnList.length-1;store.set("tn_cuoi",q.id);
@@ -1185,6 +1186,7 @@ function tnGo(d){const n=tnI+d;if(n<0||n>=tnList.length)return;tnI=n;tnShow=fals
 $("#tabTn").onclick=()=>setView("tn");
 $("#tnBar").addEventListener("click",e=>{let b;
   if(b=e.target.closest("[data-tm]")){tnMode=b.dataset.tm;renderTnBar();renderTnBody();return}
+  if(b=e.target.closest("[data-tb]")){tnB=+b.dataset.tb;tnCh="";tnBuild();renderTnBar();renderTnBody();return}
   if(b=e.target.closest("[data-tp]")){tnP=b.dataset.tp;tnCh="";tnBuild();renderTnBar();renderTnBody();return}
   if(b=e.target.closest("#tnReset")){if(!b.dataset.arm){b.dataset.arm=1;b.textContent="Bấm lần nữa để xoá kết quả";setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent="Làm lại từ đầu"}},3000);return}
     store.set("tn_lam",{});store.set("tn_cuoi",null);tnBuild();renderTnBar();renderTnBody();toast("Đã xoá kết quả trắc nghiệm")}});
