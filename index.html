@@ -428,6 +428,15 @@ button.opt[disabled]{cursor:default}
 .tn-item{padding:14px 20px 16px}.tn-item .tn-o{gap:4px}.tn-item .opt{padding:6px 10px;font-size:14px;border-color:var(--line-2)}.tn-item .opt .lt{width:22px;height:22px}.tn-item .tn-da{margin-top:10px}.tn-item .tn-da .h{font-size:14.5px}
 .tn-empty{padding:28px 20px;color:var(--mut)}
 @media (hover:none){.kbh{display:none}}
+/* ghi chú (05/12/2026) */
+.gc{margin-top:12px}.gc-tg{font-size:13px;padding:5px 11px}.gc.has .gc-tg{border-color:var(--acc);color:var(--acc-ink)}
+.gc-tag{font-size:11.5px;font-weight:650;border-radius:5px;padding:1px 6px;background:var(--lo-bg);color:var(--lo)}.gc-tag.sai{background:var(--cc-bg);color:var(--cc)}
+.gc-b{margin-top:8px;display:grid;gap:8px;max-width:72ch}.gc-b textarea{width:100%;min-height:72px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:14.5px;line-height:1.5;background:var(--cell);color:var(--fg);resize:vertical}
+.gc-b textarea:focus{outline:2px solid var(--acc);outline-offset:1px}.gc-f{display:flex;align-items:center;gap:8px}
+.gcdlg{position:fixed;inset:0;background:rgba(15,20,30,.45);display:grid;place-items:center;z-index:60;padding:16px}.gcdlg[hidden]{display:none}
+.gcdlg-in{background:var(--panel);color:var(--fg);border-radius:12px;padding:16px 18px;width:min(640px,100%);box-shadow:var(--sh)}.gcdlg-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.gc-pre{white-space:pre-wrap;font-size:12.5px;background:var(--panel-2);border-radius:8px;padding:8px 10px;margin:6px 0 0;max-height:240px;overflow:auto}
+#viewGc{max-width:900px;margin-inline:auto}
 @media (max-width:560px){.tn-q,.tn-item{padding:14px}.tn-ca{font-size:15px}.tn-da dl{grid-template-columns:1fr;gap:2px}.tn-da dd{margin-bottom:6px}}
 @media print{#viewTn .tn-top,#viewTn .tn-f,#viewTn .tn-nav,#viewTn .kbh,#viewTn [data-rv]{display:none!important}#viewTn .tn-item{break-inside:avoid}}
 @media print{body{background:#fff}.bar,.pt,.main,.rtabs,.pacts,.noprint{display:none!important}.wrap{padding:0;max-width:none}.grid{display:block}.side{position:static}.sec{border:0}.pbody{padding:0;background:#fff}.paper{border:0;box-shadow:none;padding:0}@page{size:A5;margin:12mm}}
@@ -460,6 +469,7 @@ button.opt[disabled]{cursor:default}
     <button role="tab" id="tabKe" aria-selected="true" type="button">Kê toa</button>
     <button role="tab" id="tabSheet" aria-selected="false" type="button">Tình huống<span class="n" id="nCase"></span></button>
     <button role="tab" id="tabTn" aria-selected="false" type="button">Trắc nghiệm<span class="n" id="nTn"></span></button>
+    <button role="tab" id="tabGc" aria-selected="false" type="button">Ghi chú<span class="n" id="nGc"></span></button>
   </div>
   <div class="spacer"></div>
   <div class="acts">
@@ -467,7 +477,7 @@ button.opt[disabled]{cursor:default}
     <button class="bbtn pri2" id="btnNextP" type="button" hidden title="Xoá toa, điểm, toa mẫu của người vừa làm"><svg class="i"><use href="#i-new"/></svg>Người tiếp theo</button>
     <button class="bbtn" id="btnNew" type="button"><svg class="i"><use href="#i-new"/></svg>Toa mới</button>
     <span style="position:relative"><button class="bbtn" id="btnTpl" type="button" aria-expanded="false"><svg class="i"><use href="#i-book"/></svg>Toa mẫu</button><div class="tpl-pop" id="tplPop" hidden></div></span>
-    <button class="bbtn" id="btnCopy2" type="button" title="Sao chép toa để dán vào phần mềm"><svg class="i"><use href="#i-copy"/></svg>Sao chép</button>
+    <button class="bbtn" id="btnCopy2" type="button" title="Sao chép toa để dán vào phần mềm"><svg class="i"><use href="#i-copy"/></svg>Sao chép</button><button class="bbtn" id="btnGc" type="button" title="Ghi chỗ em làm vô lý hoặc điều anh thắc mắc về toa đang kê"><svg class="i"><use href="#i-doc"/></svg>Ghi chú toa</button>
     <button class="bbtn pri" id="btnDone" type="button" title="Chấm toa (Ctrl/⌘ + Enter)"><svg class="i"><use href="#i-grade"/></svg>Hoàn thành toa<span class="kbd" id="kbdDone"></span></button>
   </div>
 </div></header>
@@ -536,6 +546,7 @@ button.opt[disabled]{cursor:default}
   </section>
 
   <section id="viewTn" class="sec" hidden><div id="tnBar"></div><div id="tnBody"></div></section>
+  <section id="viewGc" class="sec" hidden><div id="gcBar"></div><div id="gcBody"></div></section>
 
   <section id="viewRes" class="sec" hidden></section>
 </div>
@@ -962,15 +973,16 @@ function renderResult(R){const c=R.case,v=$("#viewRes");const tot=R.total;
     if(A.bay&&A.bay.length)h+=`<div class="rsec"><h3>Bẫy của ca</h3><ul class="rlist">${A.bay.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>${A.hen?`<div class="need"><b>Hẹn lại:</b> ${esc(A.hen)}</div>`:""}</div>`}
   h+=`<div class="rsec"><h3>Kiểm thuốc trên toa của anh</h3>${I.length?`<ul class="rlist">${I.map(x=>`<li><b style="color:var(--${x.lv==="ad"?"ad":x.lv})">${LVN[x.lv]}:</b> ${esc(x.t)}${R.ansSig&&R.ansSig.has(x.sig)?' <span class="meta">(toa đáp án cũng gặp, không trừ điểm)</span>':""}</li>`).join("")}</ul>`:'<div class="okbox">'+ic("check")+"Không có tương tác, chống chỉ định hay lỗi liều</div>"}
     <details class="ddi"><summary>${ic("chev","chev")}Cách chấm (khung MAI, 7 mục)</summary><div class="need" style="max-width:86ch;line-height:1.55">Cách chấm theo khung MAI (Medication Appropriateness Index, Hanlon 1992), 10 tiêu chí gộp thành 7 mục: chẩn đoán và chỉ định 1,5 (mã ICD; mọi thuốc có mã đỡ) · chọn thuốc 3 (đủ, đúng thuốc; cùng nhóm được nửa; thừa −0,25/thuốc; thuốc sách dặn không dùng −0,5) · hàm lượng và liều 1,5 (cả số lần/ngày theo từng thuốc: kháng sinh, NSAID… phải 2–4 lần, dạng phóng thích kéo dài 1–2 lần) · cách dùng 1 (thời điểm so với bữa ăn, lỗi nhãn như PPI sau ăn) · thời gian dùng 0,5 (số ngày, trần BHYT) · an toàn 2 (tương tác, thuốc–bệnh theo tuổi/eGFR/thai, trùng lặp; chống chỉ định −1, nặng −0,5, DDInter xếp nặng −0,25; mức đã chỉnh theo yếu tố nguy cơ; cảnh báo toa đáp án cũng gặp không trừ; mục “lưu ý” không trừ) · toa hoàn chỉnh 0,5 (đủ hàm lượng, số lượng, lời dặn, hẹn tái khám). Tiêu chí chi phí của MAI chưa chấm. Đáp án lấy từ sổ và sách anh đã học; bộ luật kiểm thuốc là bản nháp.</div></details></div>`;
+  if(c)h+=`<div class="rsec"><h3>Ghi chú cho ca này</h3>${gcBox("ca:"+c.id,()=>gcCtxCa(R))}</div>`;
   v.innerHTML=h;
   $("#resBack").onclick=()=>setView("ke");
   if(c){$("#resSheet").onclick=()=>setView("sheet");$("#resNext").onclick=()=>{const D=store.get("toa_diem",{}),same=TH.filter(x=>x.nhom===c.nhom&&chOf(x)===chOf(c)),i=same.findIndex(x=>x.id===c.id),after=[...same.slice(i+1),...same.slice(0,i)];
     const nx=after.find(x=>D[x.id]==null)||after[0]||TH[(TH.findIndex(x=>x.id===c.id)+1)%TH.length];loadCase(nx.id)}}}
 
 // ---------- điều phối
-function setView(v){view=v;$("#viewKe").hidden=v!=="ke";$("#viewSheet").hidden=v!=="sheet";$("#viewTn").hidden=v!=="tn";$("#viewRes").hidden=v!=="res";$("#ptBar").hidden=v!=="ke";$("#btnNew").hidden=$("#btnTpl").hidden=$("#btnCopy2").hidden=v!=="ke";$("#toast").hidden=true;
+function setView(v){view=v;$("#viewKe").hidden=v!=="ke";$("#viewSheet").hidden=v!=="sheet";$("#viewTn").hidden=v!=="tn";$("#viewGc").hidden=v!=="gc";$("#viewRes").hidden=v!=="res";$("#ptBar").hidden=v!=="ke";$("#btnNew").hidden=$("#btnTpl").hidden=$("#btnCopy2").hidden=$("#btnGc").hidden=v!=="ke";$("#toast").hidden=true;
   $("#btnDone").hidden=v!=="ke";$("#kStrip").classList.toggle("on",false);document.querySelectorAll("#ptBar input,#ptBar select").forEach(el=>el.disabled=v==="res");
-  $("#tabKe").setAttribute("aria-selected",v!=="sheet"&&v!=="tn");$("#tabSheet").setAttribute("aria-selected",v==="sheet");$("#tabTn").setAttribute("aria-selected",v==="tn");if(v==="tn")openTn();
+  $("#tabKe").setAttribute("aria-selected",v!=="sheet"&&v!=="tn"&&v!=="gc");$("#tabSheet").setAttribute("aria-selected",v==="sheet");$("#tabTn").setAttribute("aria-selected",v==="tn");$("#tabGc").setAttribute("aria-selected",v==="gc");if(v==="tn")openTn();if(v==="gc")renderGc();
   if(v==="sheet")renderSheet();if(v==="ke")renderAll();window.scrollTo({top:0})}
 function setRtab(t){rtab=t;$("#paneK").hidden=t!=="k";$("#paneP").hidden=t!=="p";$("#rtK").setAttribute("aria-selected",t==="k");$("#rtP").setAttribute("aria-selected",t==="p")}
 // ---------- PHIẾU KHÁM tự điền (kê tự do)
@@ -1139,6 +1151,59 @@ renderShared();
 $("#btnPrint").onclick=()=>{setRtab("p");window.print()};
 let tt;function toast(m){const el=$("#toast");el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2200)}
 
+// ---------- GHI CHÚ (05/12/2026, anh dặn): ghi chỗ em làm vô lý để em sửa, hoặc điều anh thắc mắc để em tổng hợp kiến thức.
+// Gắn ở: mỗi câu trắc nghiệm · trang chấm tình huống · toa đang kê (nút "Ghi chú toa"). Tab "Ghi chú" gom hết + nút chép gửi Claude. Lưu localStorage "ghichu".
+const GCL={sai:"Em làm vô lý, cần sửa",hoi:"Anh thắc mắc, cần tổng hợp"},GCS={sai:"cần sửa",hoi:"thắc mắc"},GCX=new Map();let gcF="",gcT=0;
+const gcAll=()=>store.get("ghichu",{});
+function gcCount(){const n=Object.keys(gcAll()).length;const el=$("#nGc");if(el)el.textContent=n?n.toLocaleString("vi-VN"):""}
+function gcPut(key,patch){const A=gcAll(),o=Object.assign(A[key]||{t0:Date.now(),loai:"sai"},patch,{t:Date.now()});
+  if(!String(o.text||"").trim())delete A[key];else{const f=GCX.get(key);if(f)try{o.ctx=f()}catch(e){}A[key]=o}store.set("ghichu",A);gcCount()}
+function gcBox(key,ctxFn,open){if(ctxFn)GCX.set(key,ctxFn);const o=gcAll()[key]||{},has=!!o.text,lo=o.loai||"sai";
+  return `<div class="gc${has?" has":""}" data-gc="${esc(key)}"><button type="button" class="tbtn gc-tg" aria-expanded="${has||!!open}">${ic("doc")}Ghi chú${has?` <span class="gc-tag ${lo}">${GCS[lo]}</span>`:""}</button>
+  <div class="gc-b"${has||open?"":" hidden"}><div class="tseg" role="group" aria-label="Loại ghi chú">${Object.entries(GCL).map(([k,v])=>`<button type="button" data-gcl="${k}" aria-pressed="${lo===k}">${v}</button>`).join("")}</div>
+  <textarea rows="3" placeholder="Ghi chỗ vô lý (đáp án sai, liều lạ, câu mơ hồ, toa thiếu thuốc…) hoặc điều anh muốn hỏi thêm">${esc(o.text||"")}</textarea>
+  <div class="gc-f"><span class="meta">${SHARED?"Đang Dùng chung: ghi chú không lưu lại":has?"Đã lưu "+new Date(o.t).toLocaleString("vi-VN"):"Tự lưu trên máy này khi gõ"}</span><span class="spacer"></span>${has?'<button type="button" class="lnk" data-gcdel>Xoá ghi chú</button>':""}</div></div></div>`}
+document.addEventListener("click",e=>{const box=e.target.closest(".gc");if(!box)return;const key=box.dataset.gc;let b;
+  if(b=e.target.closest(".gc-tg")){const p=box.querySelector(".gc-b");p.hidden=!p.hidden;b.setAttribute("aria-expanded",!p.hidden);if(!p.hidden)p.querySelector("textarea").focus();return}
+  if(b=e.target.closest("[data-gcl]")){box.querySelectorAll("[data-gcl]").forEach(x=>x.setAttribute("aria-pressed",x===b));const ta=box.querySelector("textarea");if(ta.value.trim())gcPut(key,{loai:b.dataset.gcl,text:ta.value});box.dataset.lo=b.dataset.gcl;gcTag(box);return}
+  if(e.target.closest("[data-gcdel]")){if(!e.target.dataset.arm){e.target.dataset.arm=1;e.target.textContent="Bấm lần nữa để xoá";return}gcPut(key,{text:""});box.outerHTML=gcBox(key,null,true);if(view==="gc")renderGc()}});
+document.addEventListener("input",e=>{const ta=e.target.closest(".gc textarea");if(!ta)return;const box=ta.closest(".gc"),key=box.dataset.gc;
+  clearTimeout(ta._t);ta._t=setTimeout(()=>{const lo=box.dataset.lo||box.querySelector('[data-gcl][aria-pressed="true"]')?.dataset.gcl||"sai";gcPut(key,{text:ta.value,loai:lo});box.classList.toggle("has",!!ta.value.trim());gcTag(box);
+    const m=box.querySelector(".gc-f .meta");if(m&&!SHARED)m.textContent=ta.value.trim()?"Đã lưu "+new Date().toLocaleTimeString("vi-VN"):"Tự lưu trên máy này khi gõ"},400)});
+function gcTag(box){const o=gcAll()[box.dataset.gc],tg=box.querySelector(".gc-tg");tg.innerHTML=`${ic("doc")}Ghi chú${o?` <span class="gc-tag ${o.loai}">${GCS[o.loai]}</span>`:""}`}
+// ngữ cảnh lưu kèm (để em biết đúng câu/toa nào)
+function gcCtxTn(q){const A=store.get("tn_lam",{})[q.id];return{nguon:"Trắc nghiệm "+q.id,loai_cau:TNK[qk(q)],raw:q.raw,ch:q.ch,ca:q.ca,hoi:q.hoi,dap_an:LT[q.d]+". "+q.o[q.d],chon:A!=null?LT[A]+". "+q.o[A]:"",ng:q.ng}}
+function gcCtxCa(R){const c=R.case;return{nguon:"Tình huống ca "+c.id,tieu_de:c.tieu_de,diem:R.total,dap_an:R.rows.map(r=>cap(r.t.k)+(r.t.lieu?": "+String(r.t.lieu).replace(/\s*\[cần kiểm\]/gi,""):"")).join("; "),toa_anh:toText()}}
+function gcCtxToa(){return{nguon:S.caseId?"Toa đang kê, ca "+S.caseId:"Toa đang kê (tự do)",toa_anh:toText(),canh_bao:checks().filter(x=>x.lv!=="tb").map(x=>LVN[x.lv]+": "+x.t).slice(0,10)}}
+// hộp ghi chú cho toa đang kê
+const gcD=document.createElement("div");gcD.className="gcdlg";gcD.hidden=true;gcD.innerHTML='<div class="gcdlg-in" role="dialog" aria-label="Ghi chú cho toa đang kê"><div class="gcdlg-h"><b>Ghi chú cho toa đang kê</b><span class="spacer"></span><button type="button" class="tbtn" id="gcDx">Đóng</button></div><div id="gcDb"></div></div>';document.body.appendChild(gcD);
+function gcOpenToa(){const key="toa:"+(S.caseId?"ca-"+S.caseId:"tu-do-"+(S.gcT||(S.gcT=Date.now())));$("#gcDb").innerHTML=gcBox(key,gcCtxToa,true)+`<div class="meta" style="white-space:normal;margin-top:8px">Lưu kèm tờ toa hiện tại và các cảnh báo, để em biết anh đang nói tới toa nào.</div>`;gcD.hidden=false;$("#gcDb textarea").focus()}
+$("#gcDx").onclick=()=>{gcD.hidden=true};gcD.addEventListener("click",e=>{if(e.target===gcD)gcD.hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!gcD.hidden)gcD.hidden=true});
+// tab Ghi chú
+function gcText(L){const now=new Date(),nS=L.filter(([,o])=>o.loai==="sai").length;
+  const out=[`GHI CHÚ BÀN KÊ TOA — xuất ${now.toLocaleString("vi-VN")} — ${L.length} ghi chú (${nS} cần sửa, ${L.length-nS} thắc mắc)`];
+  L.forEach(([k,o],i)=>{const c=o.ctx||{};out.push("",`[${i+1}] ${GCL[o.loai].toUpperCase()} · ${c.nguon||k}${c.raw?` (${c.raw})`:""}${c.loai_cau?" · "+c.loai_cau:""}${c.ch?" · "+c.ch:""}${c.tieu_de?" · "+c.tieu_de:""}${c.diem!=null?" · điểm "+String(c.diem).replace(".",","):""}`);
+    if(c.ca)out.push("Ca: "+c.ca);if(c.hoi)out.push("Hỏi: "+c.hoi);if(c.dap_an)out.push("Đáp án web: "+c.dap_an);if(c.chon)out.push("Anh chọn: "+c.chon);
+    if(c.toa_anh)out.push("Toa của anh:\n"+c.toa_anh.trim());if(c.canh_bao&&c.canh_bao.length)out.push("Cảnh báo trên web: "+c.canh_bao.join(" | "));
+    out.push("Anh ghi: "+String(o.text).trim())});
+  return out.join("\n")}
+function renderGc(){const A=gcAll(),all=Object.entries(A).sort((a,b)=>b[1].t-a[1].t),L=all.filter(([,o])=>!gcF||o.loai===gcF),n={sai:0,hoi:0};all.forEach(([,o])=>n[o.loai]++);
+  $("#gcBar").innerHTML=`<div class="tn-top"><h2>Ghi chú của anh</h2><span class="tn-prog">${all.length} ghi chú · ${n.sai} cần sửa · ${n.hoi} thắc mắc</span><div class="spacer"></div>
+    <button type="button" class="tbtn pri" id="gcCopy"${L.length?"":" disabled"}>${ic("copy")}Chép ${gcF?"loại này":"tất cả"} để gửi Claude</button></div>
+  <div class="tn-f"><div class="tseg" role="group" aria-label="Lọc"><button type="button" data-gcf="" aria-pressed="${!gcF}">Tất cả</button>${Object.entries(GCL).map(([k,v])=>`<button type="button" data-gcf="${k}" aria-pressed="${gcF===k}">${v} <span class="n">${n[k]}</span></button>`).join("")}</div>
+    <span class="tn-prog" style="white-space:normal">Ghi ở mỗi câu trắc nghiệm, trang chấm tình huống, hoặc nút “Ghi chú toa” khi kê. Chép rồi dán vào chat với Claude để em sửa hoặc tổng hợp.</span></div>`;
+  $("#gcBody").innerHTML=L.length?L.map(([k,o])=>{const c=o.ctx||{};return `<article class="tn-item"><div class="tn-meta"><b>${esc(c.nguon||k)}</b>${c.loai_cau?`<span>${esc(c.loai_cau)}</span>`:""}${c.ch?`<span>· ${esc(c.ch)}</span>`:""}${c.tieu_de?`<span>· ${esc(c.tieu_de)}</span>`:""}<span>· ${new Date(o.t).toLocaleString("vi-VN")}</span></div>
+    ${c.ca?`<p class="tn-ca" style="font-size:14px">${esc(c.ca)}</p>`:""}${c.dap_an?`<p class="meta" style="white-space:normal;margin:0 0 8px">Đáp án web: ${esc(c.dap_an)}${c.chon?` · Anh chọn: ${esc(c.chon)}`:""}</p>`:""}
+    ${c.toa_anh?`<details class="ddi"><summary>${ic("chev","chev")}Tờ toa lúc ghi</summary><pre class="gc-pre">${esc(c.toa_anh)}</pre></details>`:""}${gcBox(k,null,true)}</article>`}).join(""):`<div class="tn-empty">${all.length?"Không có ghi chú loại này.":"Chưa có ghi chú. Bấm “Ghi chú” ở câu trắc nghiệm, trang chấm tình huống, hoặc “Ghi chú toa” khi đang kê."}</div>`}
+$("#tabGc").onclick=()=>setView("gc");
+$("#gcBar").addEventListener("click",async e=>{let b;
+  if(b=e.target.closest("[data-gcf]")){gcF=b.dataset.gcf;renderGc();return}
+  if(e.target.closest("#gcCopy")){const L=Object.entries(gcAll()).sort((a,b)=>a[1].t0-b[1].t0).filter(([,o])=>!gcF||o.loai===gcF),t=gcText(L);
+    try{await navigator.clipboard.writeText(t);toast(`Đã chép ${L.length} ghi chú, dán vào chat với Claude`)}catch(_){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(`Đã chép ${L.length} ghi chú`)}catch(__){toast("Không chép được tự động")}ta.remove()}}});
+$("#btnGc").onclick=gcOpenToa;
+gcCount();
+
 // ---------- TRẮC NGHIỆM: thuốc gì, liều sao (tracnghiem.json · nguồn: sách YHGĐ thực hành + sổ cấp cứu; dựng bởi s16–s19)
 let TN=null,TNI=null,tnK=store.get("tn_k","thuoc"),tnB=0,tnP="",tnCh="",tnMode="lam",tnSai=false,tnTron=0,tnList=[],tnI=0,tnShow=false,tnAll=true,tnRetry={};
 const TNP={P1:"Triệu chứng",P2:"Bệnh mạn",CC:"Cấp cứu",TD:"Bảng tương đương"},LT="ABCD";
@@ -1178,7 +1243,7 @@ function renderTnBody(){const b=$("#tnBody");
   if(!tnList.length){b.innerHTML=`<div class="tn-empty">${tnSai?"Chưa có câu sai nào trong bộ lọc này.":"Không có câu nào khớp bộ lọc."}</div>`;return}
   if(tnMode==="xem"){b.innerHTML=tnList.map((id,k)=>{const q=TNI.get(id);return `<article class="tn-item"><div class="tn-meta"><b>Câu ${k+1}</b><span>${esc(q.ch)}</span><span>· ${TNP[q.p]}</span>${q.b===2?'<span>· Bộ 2</span>':""}</div><p class="tn-ca">${esc(q.ca)}</p><p class="tn-hoi">${esc(q.hoi)}</p>
     <ol class="tn-o">${q.o.map((o,i)=>`<li class="opt${tnAll&&i===q.d?" ok":""}" data-i="${i}"><span class="lt">${LT[i]}</span><span>${esc(o)}</span></li>`).join("")}</ol>
-    ${tnAll?tnDa(q,null):`<div class="tn-nav"><button type="button" class="tbtn" data-rv="${id}">Xem đáp án</button></div>`}</article>`}).join("");return}
+    ${tnAll?tnDa(q,null):`<div class="tn-nav"><button type="button" class="tbtn" data-rv="${id}">Xem đáp án</button></div>`}${gcBox("tn:"+q.id,()=>gcCtxTn(q))}</article>`}).join("");return}
   const q=TNI.get(tnList[tnI]),a=tnAns(q),sh=a!=null||tnShow,last=tnI===tnList.length-1;store.set("tn_cuoi",q.id);
   let end="";if(last&&sh){const[l,d]=tnCount(tnList);end=`<span class="tn-prog">Hết ${tnList.length} câu · đúng ${d}/${l}</span>`}
   b.innerHTML=`<div class="tn-q"><div class="tn-meta"><b>Câu ${tnI+1}/${tnList.length}</b><span>${esc(q.ch)}</span><span>· ${TNP[q.p]}</span></div>
@@ -1186,6 +1251,7 @@ function renderTnBody(){const b=$("#tnBody");
   <div class="tn-o" role="group" aria-label="Chọn phương án">${q.o.map((o,i)=>`<button type="button" class="opt${sh?(i===q.d?" ok":i===a?" no":" dim"):""}" data-o="${i}"${sh?" disabled":""}><span class="lt">${LT[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
   ${sh?tnDa(q,a):""}
   <div class="tn-nav"><button type="button" class="tbtn" id="tnPrev"${tnI?"":" disabled"}>${ic("back")}Câu trước</button>${sh?"":'<button type="button" class="tbtn" id="tnShow">Xem đáp án</button>'}<span class="spacer"></span>${end}<button type="button" class="tbtn pri" id="tnNext"${last?" disabled":""}>Câu tiếp${ic("chev")}</button></div>
+  ${gcBox("tn:"+q.id,()=>gcCtxTn(q))}
   <div class="kbh">Phím: 1–4 hoặc A–D chọn · Space xem đáp án · Enter hoặc → câu tiếp · ← câu trước</div></div>`;
   if(sh&&!last)$("#tnNext").focus({preventScroll:true})}
 function tnPick(i){const q=TNI.get(tnList[tnI]);if(tnAns(q)!=null||tnShow)return;const A=store.get("tn_lam",{});A[q.id]=i;store.set("tn_lam",A);if(tnSai)tnRetry[q.id]=i;renderTnBar();renderTnBody()}
@@ -1216,7 +1282,7 @@ document.addEventListener("keydown",e=>{if(view!=="tn"||tnMode!=="lam"||!TN||!tn
 
 if(S.ex&&!S.lines.length){for(const k of["bisoprolol","losartan","metformin","atorvastatin","clopidogrel","esomeprazol"])if(K[k])S.lines.push(newLine(k));
   const m=S.lines.find(l=>l.k==="metformin");if(m){m.hl="850 mg";m.moi="1";m.nlan=2;m.slots=["sang","chieu"]}}
-setView(/tracnghiem/.test(location.hash)?"tn":"ke");
+setView(/tracnghiem/.test(location.hash)?"tn":/ghichu/.test(location.hash)?"gc":"ke");
 document.fonts?.ready?.then(()=>{if(view==="ke")renderRx(checks())});
 })();
 </script>
