@@ -427,6 +427,30 @@ button.opt[disabled]{cursor:default}
 .kbh{margin-top:10px;font-size:12px;color:var(--mut)}
 .tn-item{padding:14px 20px 16px}.tn-item .tn-o{gap:4px}.tn-item .opt{padding:6px 10px;font-size:14px;border-color:var(--line-2)}.tn-item .opt .lt{width:22px;height:22px}.tn-item .tn-da{margin-top:10px}.tn-item .tn-da .h{font-size:14.5px}
 .tn-empty{padding:28px 20px;color:var(--mut)}
+/* phiếu chỉ định cận lâm sàng (05/12/2026) */
+.ph-sh{font-size:14px;line-height:1.55;margin:0 0 4px;color:var(--fg-2);max-width:72ch}.ph-sh b{color:var(--mut);font-weight:600}
+.ph-noi{font-size:11.5px;font-weight:650;border-radius:5px;padding:1px 7px;background:var(--lo-bg);color:var(--lo)}.ph-noi.cc{background:var(--cc-bg);color:var(--cc)}
+.ph .tn-hoi{margin-top:12px}
+.ph-ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.ph-o[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft);font-weight:600}.ph-o[aria-pressed="true"] .lt{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.ph-sc{margin:12px 0 8px;padding:9px 12px;border-radius:9px;font-size:14.5px;border:1px solid var(--line)}.ph-sc.ok{background:var(--ok-bg);border-color:var(--ok-bd)}.ph-sc.no{background:var(--cc-bg);border-color:var(--cc-bd)}
+.ph-rs{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.ph-r{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;background:var(--cell)}
+.ph-ck{flex:none;width:20px;height:20px;border-radius:5px;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px}
+.ph-t{font-size:14.5px;line-height:1.4}.ph-l{font-size:13px;line-height:1.45;color:var(--fg-2);margin-top:2px}
+.ph-tag{font-size:11.5px;font-weight:650;border-radius:5px;padding:1px 6px;margin-left:4px;white-space:nowrap;background:var(--panel-2);color:var(--mut)}
+.ph-r.ok .ph-tag,.ph-r.ok2 .ph-tag{background:var(--ok-bg);color:var(--ok)}.ph-r.ok .ph-ck{background:var(--ok);border-color:var(--ok);color:var(--panel)}
+.ph-r.no{border-color:var(--cc-bd)}.ph-r.no .ph-tag{background:var(--cc-bg);color:var(--cc)}.ph-r.no .ph-ck{border-color:var(--cc);color:var(--cc)}
+.ph-r.warn .ph-tag{background:var(--hi-bg);color:var(--hi)}.ph-r.warn{border-color:var(--hi-bd)}
+.ph-r.dim .ph-t{color:var(--mut)}
+.ph-r.ok2 .ph-ck{border-color:var(--ok);color:var(--ok)}
+.ph-kq{margin:12px 0 4px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);padding:9px 12px}
+.ph-kq-h{font-weight:650;font-size:14px;margin-bottom:4px}.ph-kq-h span{font-weight:400;color:var(--mut);font-size:12.5px}
+.ph-kq ul,.ph-ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:14px;line-height:1.5}
+.ph-ld{margin:0;padding:0;list-style:none;display:grid;gap:2px}.ph-ld li{position:relative;padding-left:18px}.ph-ld li::before{content:"↓";position:absolute;left:2px;color:var(--mut)}.ph-ld li:first-child::before{content:"•"}
+.ph-knn{color:var(--mut);font-size:12.5px}
+.ph-plain{margin:8px 0 6px;padding-left:20px;columns:2;font-size:14px;line-height:1.6}
+@media (max-width:560px){.ph-ds{grid-template-columns:1fr}.ph-plain{columns:1}}
 @media (hover:none){.kbh{display:none}}
 /* ghi chú (05/12/2026) */
 .gc{margin-top:12px}.gc-tg{font-size:13px;padding:5px 11px}.gc.has .gc-tg{border-color:var(--acc);color:var(--acc-ink)}
@@ -1172,7 +1196,7 @@ document.addEventListener("input",e=>{const ta=e.target.closest(".gc textarea");
     const m=box.querySelector(".gc-f .meta");if(m&&!SHARED)m.textContent=ta.value.trim()?"Đã lưu "+new Date().toLocaleTimeString("vi-VN"):"Tự lưu trên máy này khi gõ"},400)});
 function gcTag(box){const o=gcAll()[box.dataset.gc],tg=box.querySelector(".gc-tg");tg.innerHTML=`${ic("doc")}Ghi chú${o?` <span class="gc-tag ${o.loai}">${GCS[o.loai]}</span>`:""}`}
 // ngữ cảnh lưu kèm (để em biết đúng câu/toa nào)
-function gcCtxTn(q){const A=store.get("tn_lam",{})[q.id];return{nguon:"Trắc nghiệm "+q.id,loai_cau:TNK[qk(q)],raw:q.raw,ch:q.ch,ca:q.ca,hoi:q.hoi,dap_an:LT[q.d]+". "+q.o[q.d],chon:A!=null?LT[A]+". "+q.o[A]:"",ng:q.ng}}
+function gcCtxTn(q){const A=store.get("tn_lam",{})[q.id];if(q.f==="phieu"){const S=new Set(A&&A.s||[]);return{nguon:"Phiếu chỉ định "+q.id,loai_cau:TNK[qk(q)],raw:q.raw,ch:q.ch,ca:q.ca+" Sinh hiệu: "+q.sh,hoi:"Chọn bộ cận lâm sàng; bước 2: "+q.h2,dap_an:"Bộ cần: "+q.ds.filter(x=>x.m==="can").map(x=>x.t).join("; ")+" · Bước 2: "+LT[q.d2]+". "+q.o2[q.d2],chon:A&&A.s?"Đã chọn: "+(q.ds.filter((x,i)=>S.has(i)).map(x=>x.t).join("; "))+(A.a!=null?" · Bước 2: "+LT[A.a]+". "+q.o2[A.a]:""):"",ng:q.ng}}return{nguon:"Trắc nghiệm "+q.id,loai_cau:TNK[qk(q)],raw:q.raw,ch:q.ch,ca:q.ca,hoi:q.hoi,dap_an:LT[q.d]+". "+q.o[q.d],chon:A!=null?LT[A]+". "+q.o[A]:"",ng:q.ng}}
 function gcCtxCa(R){const c=R.case;return{nguon:"Tình huống ca "+c.id,tieu_de:c.tieu_de,diem:R.total,dap_an:R.rows.map(r=>cap(r.t.k)+(r.t.lieu?": "+String(r.t.lieu).replace(/\s*\[cần kiểm\]/gi,""):"")).join("; "),toa_anh:toText()}}
 function gcCtxToa(){return{nguon:S.caseId?"Toa đang kê, ca "+S.caseId:"Toa đang kê (tự do)",toa_anh:toText(),canh_bao:checks().filter(x=>x.lv!=="tb").map(x=>LVN[x.lv]+": "+x.t).slice(0,10)}}
 // hộp ghi chú cho toa đang kê
@@ -1208,7 +1232,7 @@ gcCount();
 let TN=null,TNI=null,tnK=store.get("tn_k","thuoc"),tnB=0,tnP="",tnCh="",tnMode="lam",tnSai=false,tnTron=0,tnList=[],tnI=0,tnShow=false,tnAll=true,tnRetry={};
 const TNP={P1:"Triệu chứng",P2:"Bệnh mạn",CC:"Cấp cứu",TD:"Bảng tương đương"},LT="ABCD";
 // 3 loại câu (05/12/2026): k = thuoc | doi | cls — câu cũ không có k là "thuoc"
-const TNK={thuoc:"Thuốc gì, liều sao",doi:"Đổi thuốc",cls:"Cận lâm sàng gì"},TNLL={thuoc:"Lưu ý thuốc",doi:"Theo dõi sau đổi",cls:"Đọc kết quả"};
+const TNK={thuoc:"Thuốc gì, liều sao",doi:"Đổi thuốc",cls:"Chỉ định cận lâm sàng"},TNLL={thuoc:"Lưu ý thuốc",doi:"Theo dõi sau đổi",cls:"Đọc kết quả"};
 const qk=q=>q.k||"thuoc";
 {const m=/tracnghiem-(cls|doi|thuoc)/.exec(location.hash);if(m)tnK=m[1]}
 if(META&&META.n_tn)$("#nTn").textContent=META.n_tn.toLocaleString("vi-VN");
@@ -1219,11 +1243,11 @@ async function openTn(){
     TNI=new Map(TN.map(q=>[q.id,q]));$("#nTn").textContent=TN.length.toLocaleString("vi-VN");tnBuild(store.get("tn_cuoi",null))}
   renderTnBar();renderTnBody()}
 function tnBuild(keepId){const A=store.get("tn_lam",{});tnRetry={};
-  let L=TN.filter(q=>qk(q)===tnK&&(tnK!=="thuoc"||!tnB||(q.b||1)===tnB)&&(!tnP||q.p===tnP)&&(!tnCh||q.p+"|"+q.ch===tnCh)&&(!tnSai||(A[q.id]!=null&&A[q.id]!==q.d)));
+  let L=TN.filter(q=>qk(q)===tnK&&(tnK!=="thuoc"||!tnB||(q.b||1)===tnB)&&(!tnP||q.p===tnP)&&(!tnCh||q.p+"|"+q.ch===tnCh)&&(!tnSai||tnWrong(q,A[q.id])));
   if(tnTron){const r=tnRng(tnTron);L=L.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]]}}
-  tnList=L.map(q=>q.id);let i=keepId?tnList.indexOf(keepId):-1;if(i<0)i=tnList.findIndex(id=>A[id]==null);tnI=Math.max(0,i);tnShow=false}
-function tnAns(q){return tnSai?tnRetry[q.id]:store.get("tn_lam",{})[q.id]}
-function tnCount(ids){const A=store.get("tn_lam",{});let lam=0,dung=0;for(const id of ids){const a=A[id];if(a!=null){lam++;if(a===TNI.get(id).d)dung++}}return[lam,dung]}
+  tnList=L.map(q=>q.id);let i=keepId?tnList.indexOf(keepId):-1;if(i<0)i=tnList.findIndex(id=>!tnDone(TNI.get(id),A[id]));tnI=Math.max(0,i);tnShow=false}
+function tnAns(q){const a=tnSai?tnRetry[q.id]:store.get("tn_lam",{})[q.id];return q.f==="phieu"&&a&&a.h!==phHash(q)?undefined:a}
+function tnCount(ids){const A=store.get("tn_lam",{});let lam=0,dung=0;for(const id of ids){const a=A[id],q=TNI.get(id);if(tnDone(q,a)){lam++;if(tnRight(q,a))dung++}}return[lam,dung]}
 function renderTnBar(){const KQ=TN.filter(q=>qk(q)===tnK),[tl,td]=tnCount(KQ.map(q=>q.id)),[fl,fd]=tnCount(tnList),chs=new Map(),nk={};
   for(const q of TN)nk[qk(q)]=(nk[qk(q)]||0)+1;
   const nB=tnK==="thuoc"?KQ.filter(q=>q.b===2).length:0,parts=new Set(KQ.map(q=>q.p));
@@ -1241,10 +1265,10 @@ function tnDa(q,a){return `<div class="tn-da" role="status"><div class="h">${a==
   <dl><dt>Vì sao</dt><dd>${esc(q.vs)}</dd><dt>Bẫy</dt><dd>${esc(q.bay)}</dd><dt>${TNLL[qk(q)]}</dt><dd>${esc(qk(q)==="cls"?q.ll.replace(/^Đọc kết quả:\s*/i,""):q.ll)}</dd></dl><div class="tn-src">Nguồn: ${esc(q.ng)}${qk(q)!=="cls"?" · Tên thương mại: biệt dược kê nhiều nhất trong toa thật; thuốc không có trong toa lấy từ danh mục Cục Quản lý Dược":""}</div></div>`}
 function renderTnBody(){const b=$("#tnBody");
   if(!tnList.length){b.innerHTML=`<div class="tn-empty">${tnSai?"Chưa có câu sai nào trong bộ lọc này.":"Không có câu nào khớp bộ lọc."}</div>`;return}
-  if(tnMode==="xem"){b.innerHTML=tnList.map((id,k)=>{const q=TNI.get(id);return `<article class="tn-item"><div class="tn-meta"><b>Câu ${k+1}</b><span>${esc(q.ch)}</span><span>· ${TNP[q.p]}</span>${q.b===2?'<span>· Bộ 2</span>':""}</div><p class="tn-ca">${esc(q.ca)}</p><p class="tn-hoi">${esc(q.hoi)}</p>
+  if(tnMode==="xem"){b.innerHTML=tnList.map((id,k)=>{const q=TNI.get(id);if(q.f==="phieu")return phXem(q,k,tnAll);return `<article class="tn-item"><div class="tn-meta"><b>Câu ${k+1}</b><span>${esc(q.ch)}</span><span>· ${TNP[q.p]}</span>${q.b===2?'<span>· Bộ 2</span>':""}</div><p class="tn-ca">${esc(q.ca)}</p><p class="tn-hoi">${esc(q.hoi)}</p>
     <ol class="tn-o">${q.o.map((o,i)=>`<li class="opt${tnAll&&i===q.d?" ok":""}" data-i="${i}"><span class="lt">${LT[i]}</span><span>${esc(o)}</span></li>`).join("")}</ol>
     ${tnAll?tnDa(q,null):`<div class="tn-nav"><button type="button" class="tbtn" data-rv="${id}">Xem đáp án</button></div>`}${gcBox("tn:"+q.id,()=>gcCtxTn(q))}</article>`}).join("");return}
-  const q=TNI.get(tnList[tnI]),a=tnAns(q),sh=a!=null||tnShow,last=tnI===tnList.length-1;store.set("tn_cuoi",q.id);
+  const q=TNI.get(tnList[tnI]);store.set("tn_cuoi",q.id);if(q.f==="phieu"){renderPh(q);return}const a=tnAns(q),sh=a!=null||tnShow,last=tnI===tnList.length-1;
   let end="";if(last&&sh){const[l,d]=tnCount(tnList);end=`<span class="tn-prog">Hết ${tnList.length} câu · đúng ${d}/${l}</span>`}
   b.innerHTML=`<div class="tn-q"><div class="tn-meta"><b>Câu ${tnI+1}/${tnList.length}</b><span>${esc(q.ch)}</span><span>· ${TNP[q.p]}</span></div>
   <p class="tn-ca">${esc(q.ca)}</p><p class="tn-hoi">${esc(q.hoi)}</p>
@@ -1254,7 +1278,7 @@ function renderTnBody(){const b=$("#tnBody");
   ${gcBox("tn:"+q.id,()=>gcCtxTn(q))}
   <div class="kbh">Phím: 1–4 hoặc A–D chọn · Space xem đáp án · Enter hoặc → câu tiếp · ← câu trước</div></div>`;
   if(sh&&!last)$("#tnNext").focus({preventScroll:true})}
-function tnPick(i){const q=TNI.get(tnList[tnI]);if(tnAns(q)!=null||tnShow)return;const A=store.get("tn_lam",{});A[q.id]=i;store.set("tn_lam",A);if(tnSai)tnRetry[q.id]=i;renderTnBar();renderTnBody()}
+function tnPick(i){const q=TNI.get(tnList[tnI]);if(q.f==="phieu"){phPick2(q,i);return}if(tnAns(q)!=null||tnShow)return;const A=store.get("tn_lam",{});A[q.id]=i;store.set("tn_lam",A);if(tnSai)tnRetry[q.id]=i;renderTnBar();renderTnBody()}
 function tnGo(d){const n=tnI+d;if(n<0||n>=tnList.length)return;tnI=n;tnShow=false;renderTnBody();window.scrollTo({top:0})}
 $("#tabTn").onclick=()=>setView("tn");
 $("#tnBar").addEventListener("click",e=>{let b;
@@ -1268,17 +1292,77 @@ $("#tnBar").addEventListener("change",e=>{const t=e.target;
   if(t.id==="tnCh")tnCh=t.value;else if(t.id==="tnSai")tnSai=t.checked;else if(t.id==="tnTron")tnTron=t.checked?(Date.now()%2147483647)||7:0;
   else if(t.id==="tnAll"){tnAll=t.checked;renderTnBody();return}else return;tnBuild();renderTnBar();renderTnBody()});
 $("#tnBody").addEventListener("click",e=>{let b;
+  if(b=e.target.closest("button[data-ph]")){phToggle(+b.dataset.ph);return}
+  if(e.target.closest("#phGui")){phGui();return}
+  if(b=e.target.closest("[data-rvp]")){const art=b.closest(".tn-item");art.outerHTML=phXem(TNI.get(b.dataset.rvp),+art.dataset.k,true);return}
   if(b=e.target.closest("button[data-o]")){tnPick(+b.dataset.o);return}
   if(e.target.closest("#tnShow")){tnShow=true;renderTnBody();return}
   if(e.target.closest("#tnNext")){tnGo(1);return}
   if(e.target.closest("#tnPrev")){tnGo(-1);return}
   if(b=e.target.closest("[data-rv]")){const q=TNI.get(b.dataset.rv),art=b.closest(".tn-item");art.querySelector(`[data-i="${q.d}"]`).classList.add("ok");b.parentElement.outerHTML=tnDa(q,null)}});
 document.addEventListener("keydown",e=>{if(view!=="tn"||tnMode!=="lam"||!TN||!tnList.length||e.metaKey||e.ctrlKey||e.altKey)return;
-  const t=e.target;if(/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;const onBtn=t.tagName==="BUTTON",k=e.key.toLowerCase(),m={"1":0,"2":1,"3":2,"4":3,a:0,b:1,c:2,d:3}[k];
+  const t=e.target;if(/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;const onBtn=t.tagName==="BUTTON",k=e.key.toLowerCase(),cq=TNI.get(tnList[tnI]);if(cq&&cq.f==="phieu"&&phKey(cq,e,k,onBtn))return;const m={"1":0,"2":1,"3":2,"4":3,a:0,b:1,c:2,d:3}[k];
   if(m!=null){e.preventDefault();tnPick(m);return}
   if(k===" "&&!onBtn){e.preventDefault();if(!tnShow){tnShow=true;renderTnBody()}return}
   if((k==="enter"&&!onBtn)||k==="arrowright"){e.preventDefault();tnGo(1);return}
   if(k==="arrowleft"){e.preventDefault();tnGo(-1)}});
+
+// ---------- PHIẾU CHỈ ĐỊNH CẬN LÂM SÀNG (05/12/2026, theo 18 ghi chú của anh): ca không lộ chẩn đoán → tự chọn CẢ BỘ cận lâm sàng → chấm từng dòng
+// → kết quả → bước 2 đọc kết quả, quyết định → đáp án: chẩn đoán · tiêu chuẩn · đọc kết quả · lưu đồ · mẹo nhớ · kinh nghiệm · bẫy. Lưu tn_lam[id]={s:[dòng đã chọn],a:đáp án bước 2}
+let phSel=new Set(),phId=null;
+const NOI={cc:"Cấp cứu",pk:"Phòng khám"};
+function phHash(q){if(q._h==null){let h=0;const t=q.ds.map(x=>x.t+x.m).join("|")+"#"+q.o2.join("|");for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;q._h=(h>>>0).toString(36)}return q._h}
+function tnDone(q,a){return q&&q.f==="phieu"?!!(a&&a.a!=null&&a.h===phHash(q)):a!=null}
+function tnRight(q,a){return q.f==="phieu"?(a.a===q.d2&&phCham(q,a.s).du):a===q.d}
+function tnWrong(q,a){return tnDone(q,a)&&!tnRight(q,a)}
+function phCham(q,s){const S=new Set(s||[]);let can=0,ok=0;const thieu=[],thua=[],sai=[];
+  q.ds.forEach((x,i)=>{const c=S.has(i);if(x.m==="can"){can++;if(c)ok++;else thieu.push(i)}else if(x.m==="hai"&&c)sai.push(i);else if(x.m==="khong"&&c)thua.push(i)});
+  const d=Math.max(0,Math.round((10*ok/can-1.5*sai.length-.5*thua.length)*2)/2);return{d,du:!thieu.length&&!sai.length,thieu,thua,sai}}
+function phSave(q,o){const A=store.get("tn_lam",{});A[q.id]=o;store.set("tn_lam",A);if(tnSai)tnRetry[q.id]=o}
+function phRow(x,i,S,sent){const c=S.has(i);let cls="",tag;
+  if(x.m==="can"){cls=c||!sent?"ok":"no";tag=c?"Cần, đã chọn":sent?"Thiếu":"Cần làm"}
+  else if(x.m==="nen"){cls=c?"ok2":"";tag=c?"Hợp lý":"Nên, không bắt buộc"}
+  else if(x.m==="khong"){cls=c?"warn":"dim";tag=c?"Thừa":"Không cần"}
+  else{cls=c?"no":"dim";tag=c?"Sai thứ tự / có hại":"Không làm là đúng"}
+  return `<li class="ph-r ${cls}"><span class="ph-ck" aria-hidden="true">${c?"✓":""}</span><div><div class="ph-t">${esc(x.t)} <span class="ph-tag">${tag}</span></div><div class="ph-l">${esc(x.l)}</div></div></li>`}
+function phHead(q,lbl){return `<div class="tn-meta"><b>${lbl}</b><span>${esc(q.ch)}</span><span class="ph-noi ${q.noi}">${NOI[q.noi]}</span></div>
+  <p class="tn-ca">${esc(q.ca)}</p><p class="ph-sh"><b>Sinh hiệu:</b> ${esc(q.sh)}</p>${q.cs?`<p class="ph-sh"><b>Có sẵn:</b> ${esc(q.cs)}</p>`:""}`}
+function phKq(q){return `<div class="ph-kq"><div class="ph-kq-h">Kết quả cận lâm sàng <span>(ca mô phỏng)</span></div><ul>${q.kq.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`}
+function phDa(q,a){const v=a&&a.a!=null?(a.a===q.d2?'<span class="vd ok">Đúng.</span>':'<span class="vd no">Sai.</span>'):"";
+  const ld=Array.isArray(q.ld)?q.ld:(q.ld?[q.ld]:[]);
+  return `<div class="tn-da" role="status"><div class="h">${v}<b>Đáp án ${LT[q.d2]}:</b> ${esc(q.o2[q.d2])}</div><dl>
+  <dt>Chẩn đoán</dt><dd>${esc(q.cd)}</dd><dt>Tiêu chuẩn</dt><dd>${esc(q.tc)}</dd>
+  <dt>Đọc kết quả</dt><dd><ul class="ph-ul">${q.doc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></dd>
+  ${ld.length?`<dt>Lưu đồ</dt><dd><ol class="ph-ld">${ld.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></dd>`:""}
+  ${q.meo?`<dt>Mẹo nhớ</dt><dd>${esc(q.meo)}</dd>`:""}${q.kn?`<dt>Kinh nghiệm</dt><dd>${esc(q.kn)}${q.knn?`<span class="ph-knn"> · ${esc(q.knn)}</span>`:""}</dd>`:""}
+  <dt>Bẫy</dt><dd>${esc(q.bay)}</dd></dl><div class="tn-src">Nguồn: ${esc(q.ng)}</div></div>`}
+function phScore(q,a){const r=phCham(q,a.s),bits=[];if(r.thieu.length)bits.push(`thiếu ${r.thieu.length} cận lâm sàng cần làm`);if(r.sai.length)bits.push(`${r.sai.length} cái sai thứ tự hoặc có hại`);if(r.thua.length)bits.push(`${r.thua.length} cái thừa`);
+  return `<div class="ph-sc ${r.du?"ok":"no"}"><b>Phiếu ${String(r.d).replace(".",",")}/10</b> · ${r.du?(r.thua.length?"đủ bộ, "+r.thua.length+" cái thừa":"đủ bộ, không chọn thừa"):bits.join(" · ")}</div>`}
+function renderPh(q){const b=$("#tnBody"),a=tnAns(q),sent=!!(a&&a.s),done=tnDone(q,a)||tnShow,last=tnI===tnList.length-1;
+  if(phId!==q.id){phId=q.id;phSel=new Set()}
+  const S=new Set(sent?a.s:[]);let h=`<div class="tn-q ph">${phHead(q,`Ca ${tnI+1}/${tnList.length}`)}`;
+  if(!sent&&!done){h+=`<p class="tn-hoi">Bác sĩ chỉ định những cận lâm sàng nào? Chọn đủ bộ cần làm, bỏ cái không cần.</p>
+    <div class="ph-ds" role="group" aria-label="Phiếu chỉ định">${q.ds.map((x,i)=>`<button type="button" class="opt ph-o" data-ph="${i}" aria-pressed="${phSel.has(i)}"><span class="lt">${i<10?(i+1)%10:""}</span><span>${esc(x.t)}</span></button>`).join("")}</div>
+    <div class="tn-nav"><button type="button" class="tbtn" id="tnPrev"${tnI?"":" disabled"}>${ic("back")}Ca trước</button><button type="button" class="tbtn pri" id="phGui"${phSel.size?"":" disabled"}>Gửi phiếu chỉ định</button><button type="button" class="tbtn" id="tnShow">Xem đáp án</button><span class="spacer"></span><button type="button" class="tbtn" id="tnNext"${last?" disabled":""}>Ca tiếp${ic("chev")}</button></div>`}
+  else{h+=(sent?phScore(q,a):"")+`<ul class="ph-rs">${q.ds.map((x,i)=>phRow(x,i,S,sent)).join("")}</ul>`+phKq(q)+`<p class="tn-hoi">${esc(q.h2)}</p>
+    <div class="tn-o" role="group" aria-label="Chọn phương án">${q.o2.map((o,i)=>`<button type="button" class="opt${done?(i===q.d2?" ok":a&&i===a.a?" no":" dim"):""}" data-o="${i}"${done?" disabled":""}><span class="lt">${LT[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+    ${done?phDa(q,a):""}
+    <div class="tn-nav"><button type="button" class="tbtn" id="tnPrev"${tnI?"":" disabled"}>${ic("back")}Ca trước</button>${done?"":'<button type="button" class="tbtn" id="tnShow">Xem đáp án</button>'}<span class="spacer"></span>${last&&done?`<span class="tn-prog">Hết ${tnList.length} ca</span>`:""}<button type="button" class="tbtn${done?" pri":""}" id="tnNext"${last?" disabled":""}>Ca tiếp${ic("chev")}</button></div>`}
+  h+=`${gcBox("tn:"+q.id,()=>gcCtxTn(q))}<div class="kbh">${!sent&&!done?"Phím: 1–9, 0 chọn dòng · Enter gửi phiếu · Space xem đáp án · → ca tiếp":"Phím: A–D hoặc 1–4 chọn · Space xem đáp án · Enter hoặc → ca tiếp · ← ca trước"}</div></div>`;
+  b.innerHTML=h;if(done&&!last)$("#tnNext").focus({preventScroll:true})}
+function phToggle(i){const q=TNI.get(tnList[tnI]);if(!q||q.f!=="phieu")return;const a=tnAns(q);if((a&&a.s)||tnShow)return;
+  phSel.has(i)?phSel.delete(i):phSel.add(i);const bt=$(`#tnBody [data-ph="${i}"]`);if(bt)bt.setAttribute("aria-pressed",phSel.has(i));const g=$("#phGui");if(g)g.disabled=!phSel.size}
+function phGui(){const q=TNI.get(tnList[tnI]);if(!q||q.f!=="phieu"||!phSel.size)return;phSave(q,{s:[...phSel].sort((x,y)=>x-y),a:null,h:phHash(q)});renderTnBar();renderPh(q)}
+function phPick2(q,i){const a=tnAns(q);if(!a||!a.s||a.a!=null||tnShow)return;phSave(q,{s:a.s,a:i,h:phHash(q)});renderTnBar();renderPh(q)}
+function phKey(q,e,k,onBtn){const a=tnAns(q),sent=!!(a&&a.s),done=tnDone(q,a)||tnShow;if(done)return false;
+  if(!sent){if(/^[0-9]$/.test(k)){e.preventDefault();const i=k==="0"?9:+k-1;if(i<q.ds.length)phToggle(i);return true}
+    if(k==="enter"&&!onBtn){e.preventDefault();phGui();return true}return false}
+  const m={"1":0,"2":1,"3":2,"4":3,a:0,b:1,c:2,d:3}[k];if(m!=null){e.preventDefault();phPick2(q,m);return true}
+  if(k==="enter"&&!onBtn){e.preventDefault();return true}return false}
+function phXem(q,k,sh){return `<article class="tn-item ph" data-k="${k}">${phHead(q,`Ca ${k+1}`)}
+  ${sh?`<ul class="ph-rs">${q.ds.map((x,i)=>phRow(x,i,new Set(),false)).join("")}</ul>${phKq(q)}`:`<ol class="ph-plain">${q.ds.map(x=>`<li>${esc(x.t)}</li>`).join("")}</ol>`}
+  <p class="tn-hoi">${esc(q.h2)}</p><ol class="tn-o">${q.o2.map((o,i)=>`<li class="opt${sh&&i===q.d2?" ok":""}"><span class="lt">${LT[i]}</span><span>${esc(o)}</span></li>`).join("")}</ol>
+  ${sh?phDa(q,null):`<div class="tn-nav"><button type="button" class="tbtn" data-rvp="${q.id}">Xem đáp án</button></div>`}${gcBox("tn:"+q.id,()=>gcCtxTn(q))}</article>`}
 
 if(S.ex&&!S.lines.length){for(const k of["bisoprolol","losartan","metformin","atorvastatin","clopidogrel","esomeprazol"])if(K[k])S.lines.push(newLine(k));
   const m=S.lines.find(l=>l.k==="metformin");if(m){m.hl="850 mg";m.moi="1";m.nlan=2;m.slots=["sang","chieu"]}}
